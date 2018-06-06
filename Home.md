@@ -1,3 +1,3 @@
-# Haystack Adaptive Alerting wiki
+# Adaptive Alerting wiki
 
-HELO
+Welcome to the Adaptive Alerting wiki.
