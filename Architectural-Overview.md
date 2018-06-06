@@ -1,5 +1,3 @@
-# Adaptive Alerting architectural overview
-
 This page describes the Adaptive Alerting architecture in its current form. This
 is a living document: no doubt the architecture will evolve as we develop a
 deeper understanding of the domain.
@@ -9,7 +7,7 @@ deeper understanding of the domain.
 Adaptive Alerting has five modules, which appear as larger gray boxes in the
 diagram. Below I describe their role in the overall system.
 
-## Outlier Detection
+# Outlier Detection
 
 The _Outlier Detection_ module is the heart of the system. It accepts incoming
 metric points and classifies them as normal, weak outliers or strong outliers.
@@ -60,7 +58,7 @@ concerns:
   rough proxy here. Other possibilities include simulation and user feedback
   loops.
 
-## Anomaly Detection
+# Anomaly Detection
 
 The _Anomaly Detection_ module is the second phase of the metric processing
 pipeline. Its purpose is to decide for any given outlier whether that outlier
@@ -94,7 +92,7 @@ outlier represents an anomaly.
 We will also need to evaluate the anomaly detection classifications. Precision,
 recall and F measure make sense here too.
 
-## Model Training
+# Model Training
 
 Above we noted that some outlier detectors require offline training. The _Model
 Training_ module is where we do this. We siphon data off of the metric topic
@@ -132,7 +130,7 @@ and grid search. [AutoWEKA 2.0](http://www.jmlr.org/papers/volume18/16-261/16-26
 even describes a Bayesian optimization process to solve a combined MS/HPO
 problem.
 
-## Model Service
+# Model Service
 
 The _Model Service_ provides general-purpose data management services for the
 other modules. It will contain for example metric-to-model mappings, model build
