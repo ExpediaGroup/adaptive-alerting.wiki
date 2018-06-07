@@ -11,3 +11,7 @@ At the highest level, Adaptive Alerting comprises three key concerns:
 - a **Model Selection and Autotuning** system that automatically picks the best model and hyperparameter settings for a given metric.
 
 Consumers for Anomaly Detection classifications include both users (development and operational staff) and automated response systems.
+
+Let's take a look at the next level down.
+
+## The mid-level view
