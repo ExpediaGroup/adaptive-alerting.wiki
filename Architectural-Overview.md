@@ -25,7 +25,7 @@ Consumers for Anomaly Detection classifications include both users (development 
 
 Let's take a look at the next level down.
 
-## The mid-level view
+# The mid-level view
 
 [[images/arch-mid-level.png]]
 
