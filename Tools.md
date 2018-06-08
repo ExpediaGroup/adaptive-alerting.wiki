@@ -12,11 +12,15 @@ public class RandomWalkEwmaVsPewma {
     public static void main(String[] args) {
         final RandomWalkMetricSource source = new RandomWalkMetricSource();
         
-        final AnomalyDetectorFilter ewmaAD = new AnomalyDetectorFilter(new EwmaAnomalyDetector());
-        final AnomalyDetectorFilter pewmaAD = new AnomalyDetectorFilter(new PewmaAnomalyDetector());
+        final AnomalyDetectorFilter ewmaAD =
+            new AnomalyDetectorFilter(new EwmaAnomalyDetector());
+        final AnomalyDetectorFilter pewmaAD =
+            new AnomalyDetectorFilter(new PewmaAnomalyDetector());
         
-        final EvaluatorFilter ewmaEval = new EvaluatorFilter(new RmseEvaluator());
-        final EvaluatorFilter pewmaEval = new EvaluatorFilter(new RmseEvaluator());
+        final EvaluatorFilter ewmaEval =
+            new EvaluatorFilter(new RmseEvaluator());
+        final EvaluatorFilter pewmaEval =
+            new EvaluatorFilter(new RmseEvaluator());
     
         final AnomalyChartSink ewmaChart = PipelineFactory.createChartSink("EWMA");
         final AnomalyChartSink pewmaChart = PipelineFactory.createChartSink("PEWMA");
