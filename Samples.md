@@ -8,7 +8,7 @@ These are charts for sample pipelines from the `samples` module. We'll add other
 
 [[images/traffic-ewma-v-pewma.png]]
 
-This compares the EWMA and PEWMA algorithms for some building traffic data.
+This compares the EWMA and PEWMA algorithms for some building traffic data. See [Probabilistic Reasoning for Streaming Anomaly Detection](https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/2012_08_05_Carter_IEEESSP_FP.pdf) for more information on these algorithms.
 
 # Traffic data: PEWMA variants
 
