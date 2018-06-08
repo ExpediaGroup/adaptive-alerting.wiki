@@ -1,10 +1,10 @@
-- [Our goals](#our-goals)
-- [The high-level view](#the-high-level-view)
-- [The mid-level view](#the-mid-level-view)
-  - [Anomaly Detection](#anomaly-detection)
-  - [Model Building](#model-building)
-  - [Model Selection and Autotuning (MSA)](#model-selection-and-autotuning-msa)
-  - [Model Service](#model-service)
+* [Our goals](#our-goals)
+* [The high-level view](#the-high-level-view)
+* [The mid-level view](#the-mid-level-view)
+  * [Anomaly Detection](#anomaly-detection)
+  * [Model Building](#model-building)
+  * [Model Selection and Autotuning (MSA)](#model-selection-and-autotuning-msa)
+  * [Model Service](#model-service)
 
 This page describes the Adaptive Alerting (AA) architecture. We'll start at the highest level and dig deeper as we progress.
 
