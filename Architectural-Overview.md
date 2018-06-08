@@ -61,6 +61,12 @@ As we noted above, the Anomaly Detection system's job is to process incoming met
 
 Not all time series models involve offline training, but many of the interesting ones do. Model building encompasses both the scheduling of training jobs as well as the training itself.
 
+Training jobs come into model building through a topic. They come from three sources:
+
+- Model Selection and Autotuning jobs that run as part of the model search process;
+- scheduled rebuilds that typically occur on a regular period; and
+- "performance rebuilds" that occur when the Performance Monitor detects that a model fit has degraded.
+
 In the diagram you can see that we have a repository for training data as well as a model repository. Both of these are based on Amazon S3, at least for now. The idea is that Model Building consumes training data and produces models, which are in turn loaded into the Anomaly Detection system for (you guessed it) anomaly detection. Training data arrives by way of a pipe connecting the incoming metric topic to the training data repo.
 
 ## Model Selection and Autotuning (MSA)
