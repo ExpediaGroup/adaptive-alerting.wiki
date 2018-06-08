@@ -8,6 +8,8 @@ Let's look at an example.
 
 ## The pipeline
 
+[[images/data-pipeline.png]]
+
 ## The code
 
 ```
