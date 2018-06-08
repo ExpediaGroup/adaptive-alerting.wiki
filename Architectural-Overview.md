@@ -7,14 +7,14 @@
   - [Model Service](#model-service)
 - [Code modules](#code-modules)
   - [`core`](#core-module)
-  - [Model Service module](#model-service-module)
-  - [Model Training module](#model-training-module)
-  - [Model Selection and Autotuning module](#model-selection-and-autotuning-module)
-  - [Anomaly Detection module](#anomaly-detection-module)
-  - [Anomaly Validation module](#anomaly-validation-module)
-  - [Kafka module](#kafka-module)
-  - [Tools module](#tools-module)
-  - [Samples module](#samples-module)
+  - [`modelservice`](#model-service-module)
+  - [`modeltrain`](#model-training-module)
+  - [`msa`](#model-selection-and-autotuning-module)
+  - [`anomdetect`](#anomaly-detection-module)
+  - [`anomvalidate`](#anomaly-validation-module)
+  - [`kafka`](#kafka-module)
+  - [`tools`](#tools-module)
+  - [`samples`](#samples-module)
 
 This page describes the Adaptive Alerting (AA) architecture. We'll start at the highest level and dig deeper as we progress.
 
