@@ -6,4 +6,35 @@ The Tools module includes a mini-framework for building development-friendly dat
 
 Let's look at an example.
 
+```
+public class RandomWalkEwmaVsPewma {
+    
+    public static void main(String[] args) {
+        final RandomWalkMetricSource source = new RandomWalkMetricSource();
+        
+        final AnomalyDetectorFilter ewmaAD = new AnomalyDetectorFilter(new EwmaAnomalyDetector());
+        final AnomalyDetectorFilter pewmaAD = new AnomalyDetectorFilter(new PewmaAnomalyDetector());
+        
+        final EvaluatorFilter ewmaEval = new EvaluatorFilter(new RmseEvaluator());
+        final EvaluatorFilter pewmaEval = new EvaluatorFilter(new RmseEvaluator());
+    
+        final AnomalyChartSink ewmaChart = PipelineFactory.createChartSink("EWMA");
+        final AnomalyChartSink pewmaChart = PipelineFactory.createChartSink("PEWMA");
+    
+        source.addSubscriber(ewmaAD);
+        ewmaAD.addSubscriber(ewmaEval);
+        ewmaAD.addSubscriber(ewmaChart);
+        ewmaEval.addSubscriber(ewmaChart);
+    
+        source.addSubscriber(pewmaAD);
+        pewmaAD.addSubscriber(pewmaEval);
+        pewmaAD.addSubscriber(pewmaChart);
+        pewmaEval.addSubscriber(pewmaChart);
+        
+        showChartFrame(createChartFrame("Random Walk", ewmaChart.getChart(), pewmaChart.getChart()));
+        source.start();
+    }
+}
+```
+
 TODO
