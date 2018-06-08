@@ -10,7 +10,17 @@ Let's look at an example.
 
 [[images/data-pipeline.png]]
 
+This sample pipeline compares two anomaly detection models: EWMA and PEWMA. Here's how it works:
+
+- The **random walk metric source** generates [random walk](https://en.wikipedia.org/wiki/Random_walk) time series data.
+- The **EWMA anomaly detector** applies the EWMA model to the time series to find anomalies.
+- The **EWMA RMSE evaluator** measures the performance of the EWMA anomaly detector using [root mean square error](https://en.wikipedia.org/wiki/Root-mean-square_deviation).
+- The **EWMA chart** presents the metric data, the anomaly detection model and classifications, and the RMSE.
+- Similarly for the PEWMA anomaly detector, evaluator and chart.
+
 ## The code
+
+The following code shows how to wire all of this up:
 
 ```
 public class RandomWalkEwmaVsPewma {
