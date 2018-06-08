@@ -64,4 +64,6 @@ public class RandomWalkEwmaVsPewma {
 
 ## The result
 
+When you run the pipeline, you should see something like the following:
+
 [[images/rwalk-ewma-v-pewma.png]]
