@@ -4,6 +4,8 @@
 
 These are charts for sample pipelines from the `samples` module. We'll add other samples here as we create them.
 
+You can run the samples without having to configure anything.
+
 # Traffic data: EWMA vs PEWMA
 
 [[images/traffic-ewma-v-pewma.png]]
