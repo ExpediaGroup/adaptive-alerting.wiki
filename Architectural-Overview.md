@@ -92,7 +92,13 @@ The `core` module contains code that many or even all other modules want to use.
 
 ## `modelservice` module
 
+The `modelservice` module handles data management needs on behalf of the rest of the platform. Certain types of data--such as model training data and trained models themselves--have dedicated repositories that live outside the scope of the Model Service. But for the rest, the Model Service provide shared access to that data.
+
 ## `modeltrain` module
+
+Certain anomaly detection models require offline training. `modeltrain` provides an interface for attaching model training algorithms to the system so that they can be invoked during model selection and autotuning, or just as part of the periodic retraining that models undergo.
+
+We expect that this will mostly be a thin interface into external training algos, such as one might find in a machine learning framework like Tensorflow. The idea is to deploy those models into an AA environment as Docker containers, and have the `modeltrain` interface know how to invoke those.
 
 ## `msa` module
 
