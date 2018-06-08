@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 - [Our goals](#our-goals)
 - [The high-level view](#the-high-level-view)
 - [The mid-level view](#the-mid-level-view)
@@ -6,17 +5,16 @@
   - [Model Building](#model-building)
   - [Model Selection and Autotuning (MSA)](#model-selection-and-autotuning-msa)
   - [Model Service](#model-service)
-- [Code modules]
-  - [Core module](#core-module)
-=======
-* [Our goals](#our-goals)
-* [The high-level view](#the-high-level-view)
-* [The mid-level view](#the-mid-level-view)
-  * [Anomaly Detection](#anomaly-detection)
-  * [Model Building](#model-building)
-  * [Model Selection and Autotuning (MSA)](#model-selection-and-autotuning-msa)
-  * [Model Service](#model-service)
->>>>>>> 0a4989bf3f719995d6060b37a2e9f343cbec40b5
+- [Code modules](#code-modules)
+  - [`core`](#core-module)
+  - [`modelservice`](#modelservice-module)
+  - [`modeltrain`](#modeltrain-module)
+  - [`msa`](#msa-module)
+  - [`anomdetect`](#anomdetect-module)
+  - [`anomvalidate`](#anomvalidate-module)
+  - [`kafka`](#kafka-module)
+  - [`tools`](#tools-module)
+  - [`samples`](#samples-module)
 
 This page describes the Adaptive Alerting (AA) architecture. We'll start at the highest level and dig deeper as we progress.
 
@@ -88,20 +86,28 @@ Modules higher up in the diagram depend on modules lower in the diagram. For exa
 
 Here are brief descriptions of the modules. Each module has a wiki page with more details.
 
-## Core module
+## `core` module
 
-## Model Service modules
+The `core` module contains code that many or even all other modules want to use. This is generally utility code, though domain code makes sense in certain cases too. For example, model evaluation is a common concern across multiple modules (we use it for model selection and autotuning, training, and model performance monitoring), so the `core` contains model evaluation components.
 
-## Model Training module
+## `modelservice` module
 
-## Model Selection and Autotuning module
+The `modelservice` module handles data management needs on behalf of the rest of the platform. Certain types of data--such as model training data and trained models themselves--have dedicated repositories that live outside the scope of the Model Service. But for the rest, the Model Service provide shared access to that data.
 
-## Anomaly Detection module
+## `modeltrain` module
 
-## Anomaly Validation module
+Certain anomaly detection models require offline training. `modeltrain` provides an interface for attaching model training algorithms to the system so that they can be invoked during model selection and autotuning, or just as part of the periodic retraining that models undergo.
 
-## Kafka module
+We expect that this will mostly be a thin interface into external training algos, such as one might find in a machine learning framework like Tensorflow. The idea is to deploy those models into an AA environment as Docker containers, and have the `modeltrain` interface know how to invoke those.
 
-## Tools module
+## `msa` module
 
-## Samples module
+## `anomdetect` module
+
+## `anomvalidate` module
+
+## `kafka` module
+
+## `tools` module
+
+## `samples` module
