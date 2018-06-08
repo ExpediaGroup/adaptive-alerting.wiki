@@ -98,7 +98,7 @@ The `core` module contains code that many or even all other modules want to use.
 
 ## `modelservice` module
 
-The `modelservice` module handles data management needs on behalf of the rest of the platform. Certain types of data--such as model training data and trained models themselves--have dedicated repositories that live outside the scope of the Model Service. But for the rest, the Model Service provide shared access to that data.
+The `modelservice` module contains the Model Service as described above.
 
 ## `modeltrain` module
 
@@ -108,12 +108,24 @@ We expect that this will mostly be a thin interface into external training algos
 
 ## `msa` module
 
+The `msa` module handles Model Search and Autotuning, as described above.
+
 ## `anomdetect` module
+
+The `anomdetect` contains anomaly detectors as well as the model performance monitor.
 
 ## `anomvalidate` module
 
+The `anomvalidate` module contains anomaly validators.
+
 ## `kafka` module
+
+The `kakfa` module adapts other modules for use in a Kafka environment. Specifically we use it for the Anomaly Detection modules, `anomdetect` and `anomvalidate`.
 
 ## `tools` module
 
+The `tools` module contains model development tools, such as data sources and visualization tools.
+
 ## `samples` module
+
+The `samples` module contains sample data pipelines that we build using the `tools` module.
