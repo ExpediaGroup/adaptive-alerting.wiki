@@ -1,3 +1,7 @@
+- [Traffic data: EWMA vs PEWMA](#traffic-data-ewma-vs-pewma)
+- [Traffic data: PEWMA variants](#traffic-data-pewma-variants)
+- [Random walk data: EWMA vs PEWMA](#random-walk-data-ewma-vs-pewma)
+
 These are charts for sample pipelines from the `samples` module.
 
 # Traffic data: EWMA vs PEWMA
