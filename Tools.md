@@ -6,6 +6,10 @@ The Tools module includes a mini-framework for building development-friendly dat
 
 Let's look at an example.
 
+## The pipeline
+
+## The code
+
 ```
 public class RandomWalkEwmaVsPewma {
     
@@ -46,4 +50,6 @@ public class RandomWalkEwmaVsPewma {
 }
 ```
 
-TODO
+## The result
+
+[[images/rwalk-ewma-v-pewma.png]]
