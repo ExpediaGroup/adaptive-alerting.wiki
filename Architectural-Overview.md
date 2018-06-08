@@ -6,7 +6,7 @@
   - [Model Selection and Autotuning (MSA)](#model-selection-and-autotuning-msa)
   - [Model Service](#model-service)
 - [Code modules](#code-modules)
-  - [Core module](#core-module)
+  - [`core`](#core-module)
   - [Model Service module](#model-service-module)
   - [Model Training module](#model-training-module)
   - [Model Selection and Autotuning module](#model-selection-and-autotuning-module)
