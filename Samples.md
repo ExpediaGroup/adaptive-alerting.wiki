@@ -2,7 +2,7 @@
 - [Traffic data: PEWMA variants](#traffic-data-pewma-variants)
 - [Random walk data: EWMA vs PEWMA](#random-walk-data-ewma-vs-pewma)
 
-These are charts for sample pipelines from the `samples` module.
+These are charts for sample pipelines from the `samples` module. We'll add other samples here as we create them.
 
 # Traffic data: EWMA vs PEWMA
 
