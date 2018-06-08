@@ -1,6 +1,7 @@
 - [Our goals](#our-goals)
 - [The high-level view](#the-high-level-view)
 - [The mid-level view](#the-mid-level-view)
+  - [Anomaly Detection](#anomaly-detection)
 
 This page describes the Adaptive Alerting (AA) architecture. We'll start at the highest level and dig deeper as we progress.
 
