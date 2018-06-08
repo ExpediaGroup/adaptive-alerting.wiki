@@ -7,11 +7,11 @@
   - [Model Service](#model-service)
 - [Code modules](#code-modules)
   - [`core`](#core-module)
-  - [`modelservice`](#model-service-module)
+  - [`modelservice`](#modelservice-module)
   - [`modeltrain`](#model-training-module)
-  - [`msa`](#model-selection-and-autotuning-module)
-  - [`anomdetect`](#anomaly-detection-module)
-  - [`anomvalidate`](#anomaly-validation-module)
+  - [`msa`](#msa-module)
+  - [`anomdetect`](#anomdetect-module)
+  - [`anomvalidate`](#anomvalidate-module)
   - [`kafka`](#kafka-module)
   - [`tools`](#tools-module)
   - [`samples`](#samples-module)
@@ -86,20 +86,20 @@ Modules higher up in the diagram depend on modules lower in the diagram. For exa
 
 Here are brief descriptions of the modules. Each module has a wiki page with more details.
 
-## Core module
+## `core` module
 
-## Model Service modules
+## `modelservice` module
 
-## Model Training module
+## `modeltrain` module
 
-## Model Selection and Autotuning module
+## `msa` module
 
-## Anomaly Detection module
+## `anomdetect` module
 
-## Anomaly Validation module
+## `anomvalidate` module
 
-## Kafka module
+## `kafka` module
 
-## Tools module
+## `tools` module
 
-## Samples module
+## `samples` module
