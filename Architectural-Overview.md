@@ -8,7 +8,7 @@
 - [Code modules](#code-modules)
   - [`core`](#core-module)
   - [`modelservice`](#modelservice-module)
-  - [`modeltrain`](#model-training-module)
+  - [`modeltrain`](#modeltrain-module)
   - [`msa`](#msa-module)
   - [`anomdetect`](#anomdetect-module)
   - [`anomvalidate`](#anomvalidate-module)
