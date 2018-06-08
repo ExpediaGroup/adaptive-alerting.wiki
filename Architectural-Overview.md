@@ -5,6 +5,8 @@
   - [Model Building](#model-building)
   - [Model Selection and Autotuning (MSA)](#model-selection-and-autotuning-msa)
   - [Model Service](#model-service)
+- [Code modules]
+  - [Core module](#core-module)
 
 This page describes the Adaptive Alerting (AA) architecture. We'll start at the highest level and dig deeper as we progress.
 
@@ -65,3 +67,31 @@ Once MSA finds the right model and hyperparameters, it saves this information in
 ## Model Service
 
 The Model Service plays a supporting role. It provides data services to the other AA subsystems. For example, MSA needs a place to save the metric-to-model mappings it discovers, and the metric router needs a place to look those up. Model Building needs to know which models are due for rebuilds. Anomaly Detection needs to store user preferences around threshold sensitivity. The Model Service provides a shared location within the architecture to manage this sort of data.
+
+# Code modules
+
+The codebase is organized into a number of Maven modules:
+
+[[images/code-modules.png]]
+
+Modules higher up in the diagram depend on modules lower in the diagram. For example, the Samples module depends on everything, and everything depends on the Core module.
+
+Here are brief descriptions of the modules. Each module has a wiki page with more details.
+
+## Core module
+
+## Model Service modules
+
+## Model Training module
+
+## Model Selection and Autotuning module
+
+## Anomaly Detection module
+
+## Anomaly Validation module
+
+## Kafka module
+
+## Tools module
+
+## Samples module
