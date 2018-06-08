@@ -1,11 +1,19 @@
+These are charts for sample pipelines from the `samples` module.
+
 # Traffic data: EWMA vs PEWMA
 
 [[images/traffic-ewma-v-pewma.png]]
+
+This compares the EWMA and PEWMA algorithms for some building traffic data.
 
 # Traffic data: PEWMA variants
 
 [[images/traffic-pewma-variants.png]]
 
+This compares three PEWMA variants (different alpha values) for the same traffic dataset.
+
 # Random walk data: EWMA vs PEWMA
 
 [[images/rwalk-ewma-v-pewma.png]]
+
+This compares EWMA and PEWMA on a random walk time series.
