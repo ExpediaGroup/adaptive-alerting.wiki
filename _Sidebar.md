@@ -4,4 +4,5 @@
 
 # Modules
 * [[Anomaly Detection]]
+* [[Tools]]
 * [[Samples]]
