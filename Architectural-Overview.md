@@ -88,6 +88,8 @@ Here are brief descriptions of the modules. Each module has a wiki page with mor
 
 ## `core` module
 
+The `core` module contains code that many or even all other modules want to use. This is generally utility code, though domain code makes sense in certain cases too. For example, model evaluation is a common concern across multiple modules (we use it for model selection and autotuning, training, and model performance monitoring), so the `core` contains model evaluation components.
+
 ## `modelservice` module
 
 ## `modeltrain` module
