@@ -22,8 +22,10 @@ public class RandomWalkEwmaVsPewma {
         final EvaluatorFilter pewmaEval =
             new EvaluatorFilter(new RmseEvaluator());
     
-        final AnomalyChartSink ewmaChart = PipelineFactory.createChartSink("EWMA");
-        final AnomalyChartSink pewmaChart = PipelineFactory.createChartSink("PEWMA");
+        final AnomalyChartSink ewmaChart =
+            PipelineFactory.createChartSink("EWMA");
+        final AnomalyChartSink pewmaChart =
+            PipelineFactory.createChartSink("PEWMA");
     
         source.addSubscriber(ewmaAD);
         ewmaAD.addSubscriber(ewmaEval);
@@ -35,7 +37,10 @@ public class RandomWalkEwmaVsPewma {
         pewmaAD.addSubscriber(pewmaChart);
         pewmaEval.addSubscriber(pewmaChart);
         
-        showChartFrame(createChartFrame("Random Walk", ewmaChart.getChart(), pewmaChart.getChart()));
+        showChartFrame(createChartFrame(
+            "Random Walk",
+            ewmaChart.getChart(),
+            pewmaChart.getChart()));
         source.start();
     }
 }
