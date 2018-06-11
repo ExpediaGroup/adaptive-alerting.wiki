@@ -118,7 +118,7 @@ The `anomdetect` contains anomaly detectors as well as the model performance mon
 
 ## `anomvalidate` module
 
-The `anomvalidate` module contains anomaly validators.
+The `anomvalidate` module contains anomaly validators. See [Anomaly Detection](Anomaly-Detection) for more details.
 
 ## `kafka` module
 
