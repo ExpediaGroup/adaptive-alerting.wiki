@@ -1,9 +1,14 @@
-- Anomaly Detection overview
-- [Anomaly detection models](#anomaly-detection-models)
+- [Anomaly Detection overview](#anomaly-detection-overview)
+  - [Metric Router](#metric-router)
+  - [Anomaly Detectors](#anomaly-detectors)
+  - [Anomaly Detection Models](#anomaly-detection-models)
+  - [Anomaly Validators](#anomaly-validators)
+  - [Performance Monitor for Anomaly Detection Models](#performance-monitor-for-anomaly-detection-models)
+- [List of anomaly detection models](#list-of-anomaly-detection-models)
   - [Constant threshold](#constant-threshold)
   - [Exponentially Weighted Moving Average](#exponentially-weighted-moving-average)
   - [Probabilistic Exponentially Weighted Moving Average](#probabilistic-exponentially-weighted-moving-average)
-- [Model evaluation](#model-evaluation)
+- [List of model evaluators](#list-of-model-evaluators)
   - [Root mean square error](#root-mean-square-error)
 - [Future models and evalutators](#future-models-and-evaluators)
 
@@ -13,11 +18,13 @@
 
 ## Anomaly Detectors
 
+## Anomaly Detection Models
+
 ## Anomaly Validators
 
-## Performance Monitor for Anomaly Detectors
+## Performance Monitor for Anomaly Detection Models
 
-# Anomaly detection models
+# List of anomaly detection models
 
 ## Constant threshold
 
@@ -37,11 +44,11 @@ The PEWMA model is a modified version of the EWMA model. The model estimates the
 
 See https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/2012_08_05_Carter_IEEESSP_FP.pdf for more information on PEWMA (and EWMA for that matter).
 
-# Model evaluation
+# List of model evaluators
 
 ## Root mean square error
 
-This takes the sum of the squared errors, and then takes the square root to get the result back in the same scale as the errors. See https://en.wikipedia.org/wiki/Root-mean-square_deviation.
+Root mean square error (RMSE) takes the sum of the squared errors, and then takes the square root to get the result back in the same scale as the errors. See https://en.wikipedia.org/wiki/Root-mean-square_deviation.
 
 # Future models and evaluators
 
