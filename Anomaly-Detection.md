@@ -18,11 +18,31 @@
 
 ## Metric Router
 
+The Metric Router is the entrypoint into the Anomaly Detection system. When a metric point arrives, the Metric Router resolves it to its corresponding model (or models in competitive scenarios) and sends the metric point to that model. The Metric Router uses the Model Service to get mapping information.
+
 ## Anomaly Detectors
+
+The anomaly detectors are the heart of the Anomaly Detection system. Their job is to quickly classify each incoming metric point as _normal_, a _weak anomaly_ or a _strong anomaly_, and then forward the classified metric point downstream for further analysis.
 
 ## Anomaly Detection Models
 
+Each anomaly detector is backed by an anomaly detection model. Some of these models are simple filters, such as constant thresholds, EWMA, PEWMA and CUSUM. Other models, such as LSTM or Random Cut Forests, are trained offline using machine learning techniques. Each detector knows how to load its model from a model repository.
+
 ## Anomaly Validators
+
+Anomaly validators aim to limit the number of false positives, which are an Achilles' heel for many monitoring systems. This is a major concern for us since our goal is to scale to millions of metrics, and we have to manage false positives.
+
+The idea behind anomaly validators is to do a second pass on classifications that the anomaly detectors generate. This pass is a slower but more careful pass. Here's roughly the logic involved:
+
+- First, validation isn't for every metric. In general it's more useful for higher-level business and possibly application metrics, like sales funnel KPIs. So if the metric isn't that, then the alert simply passes through. (We may need to limit these to strong anomalies.)
+- Otherwise, there are three possibilities:
+  - Anomaly Detection classified the metric point as _normal_. We drop it.
+  - Anomaly Detection classified the metric point as a _weak anomaly_. We look for corroborating evidence, and pass the metric point along if and only if we find at least one piece of corroborating evidence. We attach the evidence to the alert.
+  - Anomaly Detection classified the metric point as a strong anomaly. We look for corroborating evidence, and then pass the metric point along, even if we found no corroborating evidence. We attach whatever evidence we find to the alert.
+
+Weak anomalies are therefore the most interesting case, because they're the case where we have to try to distinguish between noise and true anomalies.
+
+[[images/normal-noise-anomaly.png]]
 
 ## Performance Monitor for Anomaly Detection Models
 
