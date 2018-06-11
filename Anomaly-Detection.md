@@ -40,7 +40,7 @@ The idea behind anomaly validators is to do a second pass on classifications tha
   - Anomaly Detection classified the metric point as a _weak anomaly_. We look for corroborating evidence, and pass the metric point along if and only if we find at least one piece of corroborating evidence. We attach the evidence to the alert.
   - Anomaly Detection classified the metric point as a _strong anomaly_. We look for corroborating evidence, and then pass the metric point along, even if we found no corroborating evidence. We attach whatever evidence we find to the alert.
 
-Weak anomalies are therefore the most interesting case, because they're the case where we have to try to distinguish between noise and true anomalies.
+Weak anomalies are therefore the most interesting case, because they're the case where we have to try to distinguish between noise and true anomalies. We want to alert on anomalies but not on noise.
 
 [[images/normal-noise-anomaly.png]]
 
