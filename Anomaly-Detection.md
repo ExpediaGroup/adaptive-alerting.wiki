@@ -14,6 +14,8 @@
 
 # Anomaly Detection overview
 
+[[images/arch-anomaly-detection.png]]
+
 ## Metric Router
 
 ## Anomaly Detectors
