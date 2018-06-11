@@ -53,7 +53,9 @@ Regarding the corroborating evidence, there are at least a couple of types:
 
 ## Performance Monitor for Anomaly Detection Models
 
-TODO
+Some anomaly detection models grow "stale" over time. This happens for example with the time series has an underlying trend that has changed since the last model build, or when the model has some other characteristic (like seasonality) that has evolved since that build.
+
+Typically such models have a regular rebuild schedule to avoid problems like this. However, we also have a Performance Monitor that applies standard measures like [RMSE](https://en.wikipedia.org/wiki/Root-mean-square_deviation) and [sMAPE](https://en.wikipedia.org/wiki/Symmetric_mean_absolute_percentage_error) to detect when a model's fit goes bad. The Performance Monitor can then schedule a rebuild.
 
 # List of anomaly detection models
 
