@@ -1,7 +1,7 @@
-- [Current anomaly detection algorithms](#current-anomaly-detection-algorithms)
-- [Future anomaly detection algorithms](#future-anomaly-detection-algorithms)
+- [Current time series anomaly detection algorithms](#current-time-series-anomaly-detection-algorithms)
+- [Future time series anomaly detection algorithms](#future-time-series-anomaly-detection-algorithms)
 
-# Current anomaly detection algorithms
+# Current time series anomaly detection algorithms
 
 ## Constant threshold
 
@@ -21,7 +21,7 @@ The PEWMA model is a modified version of the EWMA model. The model estimates the
 
 See https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/2012_08_05_Carter_IEEESSP_FP.pdf for more information on PEWMA (and EWMA for that matter).
 
-# Future anomaly detection algorithms
+# Future time series anomaly detection algorithms
 
 These are algorithms we're interested in implementing.
 
