@@ -10,4 +10,8 @@ Currently the constant threshold detector is single-tailed, meaning that the det
 
 ## Exponentially Weighted Moving Average (EWMA)
 
+The EWMA model is a weighted sum of the current observation on the one hand and the aggregation of all historical observations on the other. The model has a single parameter _alpha_ that determines the relative weight to put on current vs. historical values. Placing more weight on the current observation makes the model more responsive to changes but more prone to overfitting.
+
+See https://en.wikipedia.org/wiki/Moving_average#Exponential_moving_average.
+
 ## Probabilistic Exponentially Weighted Moving Average (PEWMA)
