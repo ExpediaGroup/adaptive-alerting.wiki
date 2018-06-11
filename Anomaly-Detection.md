@@ -1,4 +1,5 @@
 - [Current anomaly detection algorithms](#current-anomaly-detection-algorithms)
+- [Future anomaly detection algorithms](#future-anomaly-detection-algorithms)
 
 # Current anomaly detection algorithms
 
@@ -17,3 +18,17 @@ See https://en.wikipedia.org/wiki/Moving_average#Exponential_moving_average.
 ## Probabilistic Exponentially Weighted Moving Average (PEWMA)
 
 The PEWMA model is a modified version of the EWMA model. The model estimates the probability of a given observation (based on assuming normally distributed residuals and a running estimate of the variance) and then downweights unlikely observations. A second parameter _beta_ in the range [0, 1] controls the extent of the downweighting. PEWMA reduces to EWMA when the _beta_ is 0.
+
+See https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/2012_08_05_Carter_IEEESSP_FP.pdf for more information on PEWMA (and EWMA for that matter).
+
+# Future anomaly detection algorithms
+
+These are algorithms we're interested in implementing.
+
+- [Cumulative Sum (CUSUM)](https://www.measurementlab.net/publications/CUSUMAnomalyDetection.pdf)
+- [Twitter Seasonal Hybrid ESD](https://github.com/twitter/AnomalyDetection)
+- LSTM with autoencoders
+  - [Engineering Extreme Event Forecasting at Uber with Recurrent Neural Networks](https://eng.uber.com/neural-networks/)
+  - [Long Short Term Memory Networks for Anomaly Detection in Time Series](https://www.elen.ucl.ac.be/Proceedings/esann/esannpdf/es2015-56.pdf)
+  - [How do I use LSTM Networks for time-series anomaly detection?](https://www.quora.com/How-do-I-use-LSTM-Networks-for-time-series-anomaly-detection)
+- Aquila, based on [Seasonal Trend Decomposition Using Loess](https://otexts.org/fpp2/stl.html)
