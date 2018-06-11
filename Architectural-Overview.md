@@ -112,7 +112,7 @@ The `msa` module handles Model Search and Autotuning, as described above.
 
 ## `anomdetect` module
 
-The `anomdetect` contains anomaly detectors as well as the model performance monitor. See [Anomaly Detection](Anomaly-Detection.md) for more details.
+The `anomdetect` contains anomaly detectors as well as the model performance monitor. See [Anomaly Detection](Anomaly-Detection) for more details.
 
 ## `anomvalidate` module
 
@@ -124,8 +124,8 @@ The `kakfa` module adapts other modules for use in a Kafka environment. Specific
 
 ## `tools` module
 
-The `tools` module contains model development tools, such as data sources and visualization tools. See [Tools](Tools.md) for more details.
+The `tools` module contains model development tools, such as data sources and visualization tools. See [Tools](Tools) for more details.
 
 ## `samples` module
 
-The `samples` module contains sample data pipelines that we build using the `tools` module. See [Samples](Samples.md) for more details.
+The `samples` module contains sample data pipelines that we build using the `tools` module. See [Samples](Samples) for more details.
