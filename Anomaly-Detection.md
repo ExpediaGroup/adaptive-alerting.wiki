@@ -26,6 +26,9 @@ See https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_
 These are algorithms we're interested in implementing.
 
 - [Cumulative Sum (CUSUM)](https://www.measurementlab.net/publications/CUSUMAnomalyDetection.pdf)
+- Random Cut Forest
+  - [Robust Random Cut Forest Based Anomaly Detection On Streams](http://proceedings.mlr.press/v48/guha16.pdf)
+  - [Use the built-in Amazon SageMaker Random Cut Forest algorithm for anomaly detection](https://aws.amazon.com/blogs/machine-learning/use-the-built-in-amazon-sagemaker-random-cut-forest-algorithm-for-anomaly-detection/)
 - [Twitter Seasonal Hybrid ESD](https://github.com/twitter/AnomalyDetection)
 - LSTM with autoencoders
   - [Engineering Extreme Event Forecasting at Uber with Recurrent Neural Networks](https://eng.uber.com/neural-networks/)
