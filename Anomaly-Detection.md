@@ -69,11 +69,15 @@ Currently the constant threshold detector is single-tailed, meaning that the det
 
 The Exponentially Weighted Moving Average (EWMA) model is a weighted sum of the current observation on the one hand and the aggregation of all historical observations on the other. The model has a single parameter _alpha_ in the range [0, 1] that determines the relative weight to put on current vs. historical values. Placing more weight on the current observation makes the model more responsive to changes but more prone to overfitting.
 
+[[images/traffic-ewma.png]
+
 See https://en.wikipedia.org/wiki/Moving_average#Exponential_moving_average.
 
 ## Probabilistic Exponentially Weighted Moving Average
 
 The PEWMA model is a modified version of the EWMA model. The model estimates the probability of a given observation (based on assuming normally distributed residuals and a running estimate of the variance) and then downweights unlikely observations. A second parameter _beta_ in the range [0, 1] controls the extent of the downweighting. PEWMA reduces to EWMA when the _beta_ is 0.
+
+[[images/traffic-pewma.png]
 
 See https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/2012_08_05_Carter_IEEESSP_FP.pdf for more information on PEWMA (and EWMA for that matter).
 
