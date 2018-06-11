@@ -26,6 +26,12 @@ The PEWMA model is a modified version of the EWMA model. The model estimates the
 
 See https://www.ll.mit.edu/mission/cybersec/publications/publication-files/full_papers/2012_08_05_Carter_IEEESSP_FP.pdf for more information on PEWMA (and EWMA for that matter).
 
+# Model evaluation
+
+## Root mean square error
+
+This takes the sum of the squared errors, and then takes the square root to get the result back in the same scale as the errors. See https://en.wikipedia.org/wiki/Root-mean-square_deviation.
+
 # Future models and evaluators
 
 These are anomaly detection algorithms we're interested in incorporating:
