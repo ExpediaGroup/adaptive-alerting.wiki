@@ -30,7 +30,7 @@ Each anomaly detector is backed by an anomaly detection model. Some of these mod
 
 ## Anomaly Validators
 
-Anomaly validators aim to limit the number of false positives, which are an Achilles' heel for many monitoring systems. This is a major concern for us since our goal is to scale to millions of metrics, and we have to manage false positives.
+Anomaly validators aim to limit the number of false positives, which are an Achilles' heel for many monitoring systems. This is a major concern for us since our goal is to scale to millions of metrics.
 
 The idea behind anomaly validators is to do a second pass on classifications that the anomaly detectors generate. This pass is a slower but more careful pass. Here's roughly the logic involved:
 
