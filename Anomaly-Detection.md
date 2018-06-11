@@ -34,13 +34,14 @@ Anomaly validators aim to limit the number of false positives, which are an Achi
 
 The idea behind anomaly validators is to do a second pass on classifications that the anomaly detectors generate. This pass is a slower but more careful pass. Here's roughly the logic involved:
 
-- First, validation isn't for every metric. In general it's more useful for higher-level business and possibly application metrics, like sales funnel KPIs. So if the metric isn't that, then the alert simply passes through. (We may need to limit these to strong anomalies.)
-- Otherwise, there are three possibilities:
-  - Anomaly Detection classified the metric point as _normal_. We drop it.
-  - Anomaly Detection classified the metric point as a _weak anomaly_. We look for corroborating evidence, and pass the metric point along if and only if we find at least one piece of corroborating evidence. We attach the evidence to the alert.
-  - Anomaly Detection classified the metric point as a _strong anomaly_. We look for corroborating evidence, and then pass the metric point along, even if we found no corroborating evidence. We attach whatever evidence we find to the alert.
+[[images/arch-anomaly-validation.png]]
 
-Weak anomalies are therefore the most interesting case, because they're the case where we have to try to distinguish between noise and true anomalies. We want to alert on anomalies but not on noise.
+- The detector will classify most metric points as _normal_. Drop those.
+- For _strong anomalies_, we're going to forward those along no matter what. But if validation applies, then gather any available evidence and attach it before sending it off.
+- _Weak anomalies_ are the interesting case since we have to distinguish anomalies from noise. If validation isn't required for the metric in question, then drop the metric point. (We may revisit this, but the idea is to avoid noise.)
+- Otherwise, gather whatever evidence we can. If we find any, attach it and forward the alert. Otherwise, drop the alert.
+
+Here's the anomaly vs. noise challenge:
 
 [[images/normal-noise-anomaly.png]]
 
