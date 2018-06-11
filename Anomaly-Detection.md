@@ -34,4 +34,4 @@ These are algorithms we're interested in implementing.
   - [Engineering Extreme Event Forecasting at Uber with Recurrent Neural Networks](https://eng.uber.com/neural-networks/)
   - [Long Short Term Memory Networks for Anomaly Detection in Time Series](https://www.elen.ucl.ac.be/Proceedings/esann/esannpdf/es2015-56.pdf)
   - [How do I use LSTM Networks for time-series anomaly detection?](https://www.quora.com/How-do-I-use-LSTM-Networks-for-time-series-anomaly-detection)
-- Aquila, based on [Seasonal Trend Decomposition Using Loess](https://otexts.org/fpp2/stl.html)
+- [Aquila](https://techblog.expedia.com/2016/07/28/applying-data-science-to-monitoring/), based on [Seasonal Trend Decomposition Using Loess](https://otexts.org/fpp2/stl.html)
