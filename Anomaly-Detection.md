@@ -9,7 +9,7 @@
   - [Metric Predictor Perfmon](#metric-predictor-perfmon)
   - [Anomaly Classifier](#anomaly-classifier)
   - [Anomaly Classifier Perfmon](#anomaly-classifier-perfmon)
-- [List of anomaly detection models](#list-of-anomaly-detection-models)
+- [List of time series prediction models](#list-of-time-series-prediction-models)
   - [Constant threshold](#constant-threshold)
   - [Exponentially Weighted Moving Average](#exponentially-weighted-moving-average)
   - [Probabilistic Exponentially Weighted Moving Average](#probabilistic-exponentially-weighted-moving-average)
@@ -77,9 +77,11 @@ This is usually a judgment call that we tune in response to user feedback since 
 
 Currently this is a placeholder component, mostly to communicate the idea that the anomaly classifier _in principle_ can perform either well or poorly. (That is, when there's an alert, there's a fact of the matter whether some underlying process actually changed in a way to produce the outlier, even if we don't know it.) In cases where the ground truth is known, using the [F1 score](https://en.wikipedia.org/wiki/F1_score) (see also [precision/recall](https://en.wikipedia.org/wiki/Precision_and_recall)) is common.
 
-# List of anomaly detection models
+# List of time series prediction models
 
 ## Constant threshold
+
+[FIXME This isn't a time series prediction model]
 
 Applies user-selected constant thresholds to a given time series. One threshold is for weak anomalies and the other is for strong anomalies. It is similar to [Seyren](https://github.com/scobal/seyren) in this respect.
 
