@@ -2,7 +2,6 @@
   - [Metric Router](#metric-router)
   - [Anomaly Detectors](#anomaly-detectors)
   - [Anomaly Detection Models](#anomaly-detection-models)
-  - [Anomaly Validators](#anomaly-validators)
   - [Performance Monitor for Anomaly Detection Models](#performance-monitor-for-anomaly-detection-models)
 - [List of anomaly detection models](#list-of-anomaly-detection-models)
   - [Constant threshold](#constant-threshold)
