@@ -4,5 +4,6 @@
 
 # Modules
 * [[Anomaly Detection]]
+* [[Anomaly Validation]]
 * [[Tools]]
 * [[Samples]]
