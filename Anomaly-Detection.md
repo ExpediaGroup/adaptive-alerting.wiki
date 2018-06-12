@@ -5,8 +5,10 @@
   - [Anomaly Detectors](#anomaly-detectors)
   - [Classified metric topic](#classified-metric-topic)
 - [Anatomy of an anomaly detector](#anatomy-of-an-anomaly-detector)
-  - [Anomaly detection models](#anomaly-detection-models)
-  - [Performance monitor for anomaly detection models](#performance-monitor-for-anomaly-detection-models)
+  - [Metric Predictor](#metric-predictor)
+  - [Metric Predictor Perfmon](#metric-predictor-perfmon)
+  - [Anomaly Classifier](#anomaly-classifier)
+  - [Anomaly Classifier Perfmon](#anomaly-classifier-perfmon)
 - [List of anomaly detection models](#list-of-anomaly-detection-models)
   - [Constant threshold](#constant-threshold)
   - [Exponentially Weighted Moving Average](#exponentially-weighted-moving-average)
@@ -49,19 +51,29 @@ Anomaly detectors place classified metrics on the classified metric topic, where
 
 # Anatomy of an anomaly detector
 
+**TODO Update this section **
+
 Anomaly detectors have an internal structure that it's helpful to understand. Let's take a look.
 
 [[images/arch-anomaly-detector.png]]
 
-## Anomaly detection models
+## Metric Predictor
 
 Each anomaly detector is backed by an anomaly detection model. Some of these models are simple filters, such as constant thresholds, EWMA, PEWMA and CUSUM. Other models, such as LSTM or Random Cut Forests, are trained offline using machine learning techniques. Each detector knows how to load its model from a model repository.
 
-## Performance monitor for anomaly detection models
+## Metric Predictor Perfmon
 
 Some anomaly detection models grow "stale" over time. This happens for example with the time series has an underlying trend that has changed since the last model build, or when the model has some other characteristic (like seasonality) that has evolved since that build.
 
 Typically such models have a regular rebuild schedule to avoid problems like this. However, we also have a Performance Monitor that applies standard measures like [RMSE](https://en.wikipedia.org/wiki/Root-mean-square_deviation) and [sMAPE](https://en.wikipedia.org/wiki/Symmetric_mean_absolute_percentage_error) to detect when a model's fit goes bad. The Performance Monitor can then schedule a rebuild.
+
+## Anomaly Classifier
+
+TODO
+
+## Anomaly Classifier Perfmon
+
+TODO
 
 # List of anomaly detection models
 
