@@ -51,21 +51,21 @@ Anomaly detectors place classified metrics on the classified metric topic, where
 
 # Anatomy of an anomaly detector
 
-**TODO Update this section **
-
 Anomaly detectors have an internal structure that it's helpful to understand. Let's take a look.
 
 [[images/arch-anomaly-detector.png]]
 
 ## Metric Predictor
 
-Each anomaly detector is backed by an anomaly detection model. Some of these models are simple filters, such as constant thresholds, EWMA, PEWMA and CUSUM. Other models, such as LSTM or Random Cut Forests, are trained offline using machine learning techniques. Each detector knows how to load its model from a model repository.
+Most anomaly detectors are backed by a time series prediction model. The predictions allow us to assign numerical outlier scores to incoming metrics by looking at the prediction error, or the difference between the observed value and the predicted value. Different prediction models have different ways of assigning outlier scores.
+
+Note that the scores don't immediately translate into anomaly classifications. They are simply a numerical score indicating the extent to which the prediction model considers the metric point an outlier. This score becomes an input into the classification model below.
 
 ## Metric Predictor Perfmon
 
-Some anomaly detection models grow "stale" over time. This happens for example with the time series has an underlying trend that has changed since the last model build, or when the model has some other characteristic (like seasonality) that has evolved since that build.
+Many time series prediction models grow "stale" over time. This happens for example with the time series has an underlying trend that has changed since the last model build, or when the model has some other characteristic (like seasonality) that has evolved since that build.
 
-Typically such models have a regular rebuild schedule to avoid problems like this. However, we also have a Performance Monitor that applies standard measures like [RMSE](https://en.wikipedia.org/wiki/Root-mean-square_deviation) and [sMAPE](https://en.wikipedia.org/wiki/Symmetric_mean_absolute_percentage_error) to detect when a model's fit goes bad. The Performance Monitor can then schedule a rebuild.
+Typically such models have a regular rebuild schedule to avoid problems like this. However, we also have a Metric Predictor performance monitor that applies standard measures like [RMSE](https://en.wikipedia.org/wiki/Root-mean-square_deviation) and [sMAPE](https://en.wikipedia.org/wiki/Symmetric_mean_absolute_percentage_error) to score the model's performance itself. We feed these scores back into the metric topic for visualization and anomaly detection. (Note that we don't keep stacking these perfmon series on top of each other. We do just one layer.) If a perfmon series goes out of whack, we can hook it up to an external remediation workflow that can kick off a model build or else simply log the issue for future correction.
 
 ## Anomaly Classifier
 
