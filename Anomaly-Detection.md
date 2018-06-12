@@ -3,6 +3,7 @@
   - [Metric Router](#metric-router)
   - [Anomaly Detector Managers](#anomaly-detector-managers)
   - [Anomaly Detectors](#anomaly-detectors)
+  - [Classified metric topic](#classified-metric-topic)
 - [Anatomy of an anomaly detector](#anatomy-of-an-anomaly-detector)
   - [Anomaly detection models](#anomaly-detection-models)
   - [Performance monitor for anomaly detection models](#performance-monitor-for-anomaly-detection-models)
@@ -36,9 +37,19 @@ An Anomaly Detector Manager (ADM) manages a large number of anomaly detectors of
 
 The anomaly detectors are the heart of the Anomaly Detection system. Their job is to quickly classify each incoming metric point as _normal_, a _weak anomaly_ or a _strong anomaly_, and then forward the classified metric point downstream for further analysis.
 
-Anomaly detectors have an internal structure that it's helpful to understand. Let's take a look.
+## Classified metric topic
+
+Following anomaly detection, each metric point has one of the following classifications:
+
+- Normal
+- Weak anomaly
+- Strong anomaly
+
+Anomaly detectors place classified metrics on the classified metric topic, where the Anomaly Validation system picks them up for further processing.
 
 # Anatomy of an anomaly detector
+
+Anomaly detectors have an internal structure that it's helpful to understand. Let's take a look.
 
 TODO diagram
 
