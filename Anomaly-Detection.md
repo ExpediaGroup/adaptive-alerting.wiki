@@ -51,7 +51,7 @@ Anomaly detectors place classified metrics on the classified metric topic, where
 
 Anomaly detectors have an internal structure that it's helpful to understand. Let's take a look.
 
-TODO diagram
+[[images/arch-anomaly-detector.png]]
 
 ## Anomaly detection models
 
