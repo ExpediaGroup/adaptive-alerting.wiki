@@ -69,11 +69,13 @@ Typically such models have a regular rebuild schedule to avoid problems like thi
 
 ## Anomaly Classifier
 
-TODO
+Following the time series prediction, we now have an outlier score. The anomaly classifier's job is to convert that score into a classification: _normal_, _weak anomaly_ or _strong anomaly_. For example, this could be a matter of treating anything two sigmas out as a weak anomaly, and three sigmas out as a strong anomaly.
+
+This is usually a judgment call that we tune in response to user feedback since we usually don't have "ground truth" as to whether a given classification is correct. There may be a way to capture user feedback and incorporate it into classifier training, and that's something we're interested in exploring.
 
 ## Anomaly Classifier Perfmon
 
-TODO
+Currently this is a placeholder component, mostly to communicate the idea that the anomaly classifier _in principle_ can perform either well or poorly. (That is, when there's an alert, there's a fact of the matter whether some underlying process actually changed in a way to produce the outlier, even if we don't know it.) In cases where the ground truth is known, using the [F1 score](https://en.wikipedia.org/wiki/F1_score) (see also [precision/recall](https://en.wikipedia.org/wiki/Precision_and_recall)) is common.
 
 # List of anomaly detection models
 
