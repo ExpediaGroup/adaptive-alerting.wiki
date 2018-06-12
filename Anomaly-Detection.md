@@ -1,8 +1,12 @@
 - [Anomaly Detection overview](#anomaly-detection-overview)
+  - [Metric topic](#metric-topic)
   - [Metric Router](#metric-router)
+  - [Anomaly Detector Managers](#anomaly-detector-managers)
   - [Anomaly Detectors](#anomaly-detectors)
-  - [Anomaly Detection Models](#anomaly-detection-models)
-  - [Performance Monitor for Anomaly Detection Models](#performance-monitor-for-anomaly-detection-models)
+  - [Classified metric topic](#classified-metric-topic)
+- [Anatomy of an anomaly detector](#anatomy-of-an-anomaly-detector)
+  - [Anomaly detection models](#anomaly-detection-models)
+  - [Performance monitor for anomaly detection models](#performance-monitor-for-anomaly-detection-models)
 - [List of anomaly detection models](#list-of-anomaly-detection-models)
   - [Constant threshold](#constant-threshold)
   - [Exponentially Weighted Moving Average](#exponentially-weighted-moving-average)
@@ -15,19 +19,45 @@
 
 [[images/arch-anomaly-detection.png]]
 
+## Metric topic
+
+This is a single topic that receives all incoming metrics.
+
+(For discussion: Different topics for different message formats. There was a discussion around the need to support both Metrics 2.0 and Graphite messages. Need to work through this.)
+
 ## Metric Router
 
-The Metric Router is the entrypoint into the Anomaly Detection system. When a metric point arrives, the Metric Router resolves it to its corresponding model (or models in competitive scenarios) and sends the metric point to that model. The Metric Router uses the Model Service to get mapping information.
+The Metric Router routes metric points to model-specific Anomaly Detector Managers. The Metric Router uses the Model Service to get mapping information.
+
+## Anomaly Detector Managers
+
+An Anomaly Detector Manager (ADM) manages a large number of anomaly detectors of a given type. In general a group of ADMs will work together to process metrics for some given type. For example, one ADM might handle processing for 10,000 EWMA metrics and a separate ADM might handle processing for a different set of 10,000 EWMA metrics.
 
 ## Anomaly Detectors
 
 The anomaly detectors are the heart of the Anomaly Detection system. Their job is to quickly classify each incoming metric point as _normal_, a _weak anomaly_ or a _strong anomaly_, and then forward the classified metric point downstream for further analysis.
 
-## Anomaly Detection Models
+## Classified metric topic
+
+Following anomaly detection, each metric point has one of the following classifications:
+
+- Normal
+- Weak anomaly
+- Strong anomaly
+
+Anomaly detectors place classified metrics on the classified metric topic, where the Anomaly Validation system picks them up for further processing.
+
+# Anatomy of an anomaly detector
+
+Anomaly detectors have an internal structure that it's helpful to understand. Let's take a look.
+
+TODO diagram
+
+## Anomaly detection models
 
 Each anomaly detector is backed by an anomaly detection model. Some of these models are simple filters, such as constant thresholds, EWMA, PEWMA and CUSUM. Other models, such as LSTM or Random Cut Forests, are trained offline using machine learning techniques. Each detector knows how to load its model from a model repository.
 
-## Performance Monitor for Anomaly Detection Models
+## Performance monitor for anomaly detection models
 
 Some anomaly detection models grow "stale" over time. This happens for example with the time series has an underlying trend that has changed since the last model build, or when the model has some other characteristic (like seasonality) that has evolved since that build.
 
