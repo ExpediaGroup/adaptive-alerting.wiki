@@ -1,6 +1,8 @@
 - [Anomaly Detection overview](#anomaly-detection-overview)
   - [Metric Router](#metric-router)
+  - [Anomaly Detector Managers](#anomaly-detector-managers)
   - [Anomaly Detectors](#anomaly-detectors)
+- [Anatomy of an Anomaly Detector](#anatomy-of-an-anomaly-detector)
   - [Anomaly Detection Models](#anomaly-detection-models)
   - [Performance Monitor for Anomaly Detection Models](#performance-monitor-for-anomaly-detection-models)
 - [List of anomaly detection models](#list-of-anomaly-detection-models)
@@ -19,9 +21,19 @@
 
 The Metric Router is the entrypoint into the Anomaly Detection system. When a metric point arrives, the Metric Router resolves it to its corresponding model (or models in competitive scenarios) and sends the metric point to that model. The Metric Router uses the Model Service to get mapping information.
 
+## Anomaly Detector Managers
+
+TODO
+
 ## Anomaly Detectors
 
 The anomaly detectors are the heart of the Anomaly Detection system. Their job is to quickly classify each incoming metric point as _normal_, a _weak anomaly_ or a _strong anomaly_, and then forward the classified metric point downstream for further analysis.
+
+Anomaly detectors have an internal structure that it's helpful to understand. Let's take a look.
+
+# Anatomy of an Anomaly Detector
+
+TODO diagram
 
 ## Anomaly Detection Models
 
