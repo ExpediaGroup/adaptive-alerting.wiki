@@ -1,4 +1,5 @@
 - [Anomaly Detection overview](#anomaly-detection-overview)
+- [Anomaly Detection architecture](#anomaly-detection-architecture)
   - [Metric topic](#metric-topic)
   - [Metric Router](#metric-router)
   - [Anomaly Detector Managers](#anomaly-detector-managers)
@@ -18,6 +19,10 @@
 - [Future models and evalutators](#future-models-and-evaluators)
 
 # Anomaly Detection overview
+
+The Anomaly Detection module supports the first phase of a two-phase alert generation process. In the first phase, our goal is to quickly identify candidate anomalies through time series outlier analysis. In the second phase, supported by the [Anomaly Validation](Anomaly-Validation) module, we aim to eliminate false positives by performing a more thorough investigation of the candidate anomalies. Validated anomalies generate alerts.
+
+# Anomaly Detection architecture
 
 [[images/arch-anomaly-detection.png]]
 
