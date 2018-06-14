@@ -18,11 +18,13 @@ Unfortunately this isn't enough to solve the problem. In most real-life time ser
 
 (Adapted from a figure in _Outlier Analysis_ by Charu C. Aggarwal (Springer).)
 
-
 To address the ["irreducible" component of prediction error](http://scott.fortmann-roe.com/docs/BiasVariance.html), Adaptive Alerting includes the Anomaly Validation module. The idea here is to look for evidence beyond the outlier score that would either confirm or disconfirm a purported anomaly.
 
+We'll begin by looking at the flow, and then we'll look at the underlying module architecture.
 
 # Anomaly Validation flow
+
+[[images/anomaly-validation-flow.png]]
 
 # Anomaly Validation architecture
 
