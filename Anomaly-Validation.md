@@ -4,7 +4,7 @@
   - [Pre-filter](#pre-filter)
   - [Investigator Selector](#investigator-selector)
   - [Investigation Launcher](#investigation-launcher)
-  - [Post-filter]
+  - [Post-filter](#post-filter)
 
 # Anomaly Validation overview
 
