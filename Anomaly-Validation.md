@@ -1,6 +1,10 @@
 - [Anomaly Validation overview](#anomaly-validation-overview)
 - [Anomaly Validation flow](#anomaly-validation-flow)
 - [Anomaly Validation architecture](#anomaly-validation-architecture)
+  - [Pre-filter](#pre-filter)
+  - [Investigator Selector](#investigator-selector)
+  - [Investigation Launcher](#investigation-launcher)
+  - [Post-filter]
 
 # Anomaly Validation overview
 
