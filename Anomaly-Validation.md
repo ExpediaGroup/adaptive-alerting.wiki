@@ -1,25 +1,42 @@
-Anomaly validators aim to limit the number of false positives, which are an Achilles' heel for many monitoring systems. This is a major concern for us since our goal is to scale to millions of metrics.
+- [Anomaly Validation overview](#anomaly-validation-overview)
+- [Anomaly Validation flow](#anomaly-validation-flow)
+- [Anomaly Validation architecture](#anomaly-validation-architecture)
 
-The idea behind anomaly validators is to do a second pass on classifications that the anomaly detectors generate. This pass is a slower but more careful pass.
+# Anomaly Validation overview
 
-Not every metric involves validation. In fact, most don't. The high-level business metrics (e.g., sales funnel) will tend to be the ones that have validation. App metrics might as well. In general, validation involves looking for underlying causes or correlated signals.
+False positives are a major challenge for most monitoring systems. They force users to spend time validating individual alerts, which is too much work. This leads to missed alerts and a less useful monitoring system.
 
-Here's roughly the logic involved:
+One important strategy for dealing with false positives is to use accurate anomaly detection models. The time series models should be accurate, and the mapping of outlier scores to outlier classifications should also be accurate. This is the domain of the [Anomaly Detection](Anomaly-Detection) module.
 
-[[images/arch-anomaly-validation.png]]
-
-- The detector will classify most metric points as _normal_. Drop those.
-- For _strong anomalies_, we're going to forward those along no matter what. But if validation applies, then gather any available evidence and attach it before sending it off.
-- _Weak anomalies_ are the interesting case since we have to distinguish anomalies from noise. If validation isn't required for the metric in question, then drop the metric point. (We may revisit this, but the idea is to avoid noise.)
-- Otherwise, gather whatever evidence we can. If we find any, attach it and forward the alert. Otherwise, drop the alert.
-
-Here's the anomaly vs. noise challenge:
+Unfortunately this isn't enough to solve the problem. In most real-life time series, there's overlap between noise and anomalies. In other words, sometimes noise generates data points with larger outlier scores than those associated with smaller anomalies.
 
 [[images/normal-noise-anomaly.png]]
 
 (Adapted from a figure in _Outlier Analysis_ by Charu C. Aggarwal (Springer).)
 
+
+To address the ["irreducible" component of prediction error](http://scott.fortmann-roe.com/docs/BiasVariance.html), Adaptive Alerting includes the Anomaly Validation module. The idea here is to look for evidence beyond the outlier score that would either confirm or disconfirm a purported anomaly.
+
+
+# Anomaly Validation flow
+
+# Anomaly Validation architecture
+
+[[images/arch-anomaly-validation.png]]
+
+## Pre-filter
+
+## Investigator Selector
+
+## Investigation Launcher
+
+## Investigator Managers
+
+## Investigators
+
 Regarding the corroborating evidence, there are at least a couple of types:
 
 - Ideally, we can find evidence related to the cause of the problem. For example, if the issue is a drop in hotel bookings, then we'd look for evidence that the supporting applications are having problems.
 - Additionally, if we see other closely-related metrics behaving in the same way, that would count as evidence even if we're not sure about the cause. Suppose that we see a drop in North American flight bookings. If we see the same thing with respect to European flight bookings, then that would suggest that the drops are real.
+
+## Post-filter
