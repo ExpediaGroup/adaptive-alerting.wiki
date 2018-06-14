@@ -35,11 +35,9 @@ With those goals in place, we can look at the system architecture.
 
 At the highest level, Adaptive Alerting comprises three key concerns:
 
-- An **Anomaly Detection** runtime that accepts incoming metric streams from arbitrary source systems and classifies individual metric points as _normal_, _weak anomalies_ or _strong anomalies_;
+- An **Anomaly Engine**, which the runtime that accepts incoming metric streams from arbitrary time series metric source systems; classifies individual metric points as _normal_, _weak anomalies_ or _strong anomalies_; and then passes them along to consumer systems such as alert management systems (for end users) and automated response systems (automated workflows to remediate problems);
 - a **Model Building** system that trains (some of) the models underlying the anomaly detectors; and
 - a **Model Selection and Autotuning** system that automatically picks the best model and tuning for a given metric.
-
-Consumers for Anomaly Detection classifications include both users (development and operational staff) and automated response systems.
 
 Let's take a look at the next level down.
 
