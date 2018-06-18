@@ -32,7 +32,7 @@ Here's what's happening:
 
 - First, a classified metric point arrives into the Anomaly Validation module from the [Anomaly Detection](Anomaly-Detection) module. The classification is either _normal_, _weak anomaly_ or _strong anomaly_.
 - If the metric point is normal, then we end without generating an alert.
-- Otherwise, we check to see whether the anomaly has an associated investigation process. An investigation process is just a set of additional queries we can perform to confirm that the anomaly is "real" and not just noise.
+- Otherwise, we check to see whether the anomaly has an associated investigation process. An investigation process is just a set of additional queries we can perform to confirm that the anomaly is "real" and not just noise. Usually investigations are associated with higher-level business or application metrics (e.g., bookings drops, application KPIs) and not lower-level system metrics.
 - If investigations are defined for the anomaly, then we launch those, and attach any evidence we find to the anomaly.
 - Whether or not there was an investigation, now we have to decide whether to generate an alert. If the investigation turned up evidence, or if the anomaly is strong, then we generate an alert. Otherwise, we end without an alert.
 
