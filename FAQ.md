@@ -2,9 +2,9 @@
 
 Most if not all anomaly detection algorithms work by assigning anomaly scores to data points in some algorithm-specific way. In many cases these scores are continuous, and so it may seem that discretizing this into three categories is limiting.
 
-This isn't necessarily the case, though. The first thing to keep in mind is that the anomaly detector passes the anomaly score along to downstream processes, so anybody who cares about the actual score has access to that.
+This isn't necessarily the case, though. The first thing to keep in mind is that the [anomaly detector](Anomaly-Detector) passes the anomaly score along to downstream processes, so anybody who cares about the actual score has access to that.
 
-The other thing to keep in mind is the main point of having the classification in the first place: we're trying to provide a hint to the anomaly validation process. And there seem to be three logical possibilities, corresponding to the three categories:
+The other thing to keep in mind is the main point of having the classification in the first place: we're trying to provide a hint to the [anomaly validation](Anomaly-Validation) process. And there seem to be three logical possibilities, corresponding to the three categories:
 
 - we're pretty sure it's not an anomaly (normal),
 - we're pretty sure that it is an anomaly (strong), and
