@@ -8,7 +8,7 @@ The other thing to keep in mind is the main point of having the categories in th
 
 ----
 
-**The anomaly classifier just uses manually-specified rules (e.g., anomaly if too many sigmas away from the mean. Can't we use machine learning to train the classifier? Can we somehow incorporate user feedback about classifications in that training?**
+**Some of the time series models use machine learning, but the anomaly classifier just uses manually-specified rules (e.g., anomaly if too many sigmas away from the mean). Can't we use machine learning to train the classifier too? Can we somehow incorporate user feedback about classifications in that training?**
 
 TODO
 
