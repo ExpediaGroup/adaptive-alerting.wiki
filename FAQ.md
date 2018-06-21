@@ -10,7 +10,7 @@ The other thing to keep in mind is the main point of having the classification i
 - we're pretty sure that it is an anomaly (strong), and
 - we're not sure whether it's an anomaly (weak).
 
-The classification drives validator behavior. If we're confident that the data point _isn't_ an anomaly, there's no point in processing it further. If we're confident that it _is_ an anomaly, then we're going to fire off an alert even if we can't find any underlying cause. And if we don't know, then we're going to investigate a bit further so we can decide whether to generate an alert.
+The classification drives validator behavior. If we're confident that the data point _isn't_ an anomaly, there's no point in processing it further. If we're confident that it _is_ an anomaly, then we're going to fire off an alert even if the validator can't find any underlying cause. And if we don't know whether it's an anomaly, then the validator is going to investigate a bit further so we can decide whether to generate an alert.
 
 ----
 
