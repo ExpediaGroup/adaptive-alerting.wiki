@@ -1,3 +1,13 @@
+**Why are there only three anomaly classifications (normal, weak anomaly, strong anomaly)? Isn't that limiting?**
+
+Most if not all anomaly detection algorithms work by assigning anomaly scores to data points in some algorithm-specific way. In many cases these scores are continuous, and so it may seem that discretizing this into three categories is limiting.
+
+This isn't necessarily the case, though. The first thing to keep in mind is that the anomaly detector passes the anomaly score along to downstream processes, so anybody who cares about the actual score has access to that.
+
+The other thing to keep in mind is the main point of having the categories in the first place: we're trying to provide a hint to the anomaly validation process. And there seem to be three logical possibilities, corresponding to the three classifications: 1) we're pretty sure it's not an anomaly (normal), 2) we're pretty sure that it is an anomaly (strong), and 3) we're not sure whether it's an anomaly (weak). The classification drives validator behavior. If we're confident that the data point _isn't_ an anomaly, there's no point in processing it further. If we're confident that it _is_ an anomaly, then we're going to fire off an alert even if we can't find any underlying cause. And if we don't know, then we're going to investigate a bit further so we can decide whether to generate an alert.
+
+----
+
 **Why is the Aquila anomaly detector in a separate repo, when the other detectors are in the Adaptive Alerting repo?**
 
 The AA repo contains well-known algorithms and models, and intentionally avoids experimental approaches since experimentation involves a level of churn incompatible with having a stable core library. Aquila falls under the "experimental" category and hence has its own repo.
