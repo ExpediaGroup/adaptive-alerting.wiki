@@ -1,6 +1,7 @@
 # Overview
 * [[Home]]
 * [[Architectural Overview]]
+* [[FAQ]]
 
 # Modules
 * [[Anomaly Detection]]
