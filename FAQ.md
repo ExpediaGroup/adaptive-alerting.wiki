@@ -8,6 +8,12 @@ The other thing to keep in mind is the main point of having the categories in th
 
 ----
 
+**The anomaly classifier just uses manually-specified rules (e.g., anomaly if too many sigmas away from the mean. Can't we use machine learning to train the classifier? Can we somehow incorporate user feedback about classifications in that training?**
+
+TODO
+
+----
+
 **Why is the Aquila anomaly detector in a separate repo, when the other detectors are in the Adaptive Alerting repo?**
 
 The AA repo contains well-known algorithms and models, and intentionally avoids experimental approaches since experimentation involves a level of churn incompatible with having a stable core library. Aquila falls under the "experimental" category and hence has its own repo.
