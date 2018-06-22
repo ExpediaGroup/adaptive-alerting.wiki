@@ -18,7 +18,7 @@ Ideally, anomaly scores would reduce to continuous probabilities, and we could d
 
 **Some of the time series models use machine learning, but the anomaly classifier just uses manually-specified rules (e.g., anomaly if too many sigmas away from the mean). Can't we use machine learning to train the classifier too? Can we somehow incorporate user feedback about classifications in that training?**
 
-TODO
+We would very much like to do this. One challenge we need to address is that the labels for classifier training mostly don't exist. There might be algorithms we can use that can take advantage of partially-labeled data. See for example [this paper](https://blog.acolyer.org/2018/05/25/unsupervised-anomaly-detection-via-variational-auto-encoder-for-seasonal-kpis-in-web-applications/). But something simple we can likely do is auto-adjust alerting sensitivity in response to user feedback.
 
 ----
 
