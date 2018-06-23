@@ -1,4 +1,4 @@
-- [Adaptive Alerting in context]
+- [Adaptive Alerting in context](#adaptive-alerting-in-context)
 - [High-level Adaptive Alerting architecture](#high-level-adaptive-alerting-architecture)
 - [Mid-level Adaptive Alerting architecture](#mid-level-adaptive-alerting-architecture)
   - [Anomaly Detection](#anomaly-detection)
