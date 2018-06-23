@@ -1,5 +1,6 @@
-- [The high-level view](#the-high-level-view)
-- [The mid-level view](#the-mid-level-view)
+- [Adaptive Alerting in context]
+- [High-level Adaptive Alerting architecture](#high-level-adaptive-alerting-architecture)
+- [Mid-level Adaptive Alerting architecture](#mid-level-adaptive-alerting-architecture)
   - [Anomaly Detection](#anomaly-detection)
   - [Model Building](#model-building)
   - [Model Selection and Autotuning (MSA)](#model-selection-and-autotuning-msa)
@@ -17,7 +18,28 @@
 
 This page describes the Adaptive Alerting (AA) architecture. We'll start at the highest level and dig deeper as we progress.
 
-# The high-level view
+# Adaptive Alerting in context
+
+Adaptive Alerting is one stage of a larger alert processing pipeline. The main goal for AA is to help drive down the Mean Time To Detect (MTTD). It does this by listening to streaming metric data, identifying candidate anomalies, validating them to avoid false positives and finally passing them along to downstream enrichment and response systems.
+
+Here's one example of the sort of pipeline we have in mind.
+
+[[images/alert-pipeline.png]]
+
+The specific example above is Expedia-specific, but the concepts involved are more general. Here's the flow:
+
+- Various metric sources (applications, infrastructure and the like) generate streaming metric data that we want to monitor.
+- AA listens to those metric streams and finds anomalies. As part of the anomaly validation process, AA uncovers preliminary diagnostic information and attaches it to the alerts.
+- On the upper path we have human response. In general we want alerts to describe how to respond, based on the attached diagnostic information. Alert enrichment sources this information from a manual playbook store (i.e., playbooks meant for human consumption), adds it to the alert and pushes the alert downstream.
+  - Alert management is handles alert dispatch to end users (development and operations teams--"IOTA", "NOC" and "dev" in the diagram) based on end user alert subscriptions.
+  - End users receive the alerts and respond accordingly, based on the diagnostic and playbook information.
+- On the lower path we have automated response, or "auto-remediation". Here the auto-remediation system ("ARMOR" in the diagram) matches the alert to one or more automated playbooks that fix the issue.
+
+This isn't the only possible pipeline. For example you may not have an automated response system. This just gives you an idea as to where AA fits into the big picture.
+
+Now let's look at AA itself.
+
+# High-level Adaptive Alerting architecture
 
 [[images/arch-high-level.png]]
 
@@ -29,7 +51,7 @@ At the highest level, Adaptive Alerting comprises three key concerns:
 
 Let's take a look at the next level down.
 
-# The mid-level view
+# Mid-level Adaptive Alerting architecture
 
 [[images/arch-mid-level.png]]
 
