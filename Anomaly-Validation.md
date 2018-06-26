@@ -39,6 +39,7 @@ Here's what's happening:
 That's the process. Now let's look at the underlying architecture.
 
 # Anomaly Validation architecture
+## **[This part of the documentation is under review]**
 
 [[images/arch-anomaly-validation.png]]
 
