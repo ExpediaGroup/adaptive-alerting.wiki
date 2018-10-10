@@ -1,4 +1,4 @@
-There are a number of different ways you can deploy Adaptive Alerting (AA) into your operational environment. Here we'll describe some of them. It's really up to you.
+There are a number of different ways you can deploy Adaptive Alerting (AA) into your operational environment. Here we describe some of them. Because AA focuses entirely on the problem of classifying streaming metric data as either normal or anomalous, you have a great deal of deployment flexibility.
 
 ## Scenario 1: The minimalist
 
