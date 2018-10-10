@@ -1,6 +1,7 @@
 # Overview
 * [[Home]]
 * [[Architectural Overview]]
+* [[Deployment Scenarios]]
 * [[FAQ]]
 
 # Modules
