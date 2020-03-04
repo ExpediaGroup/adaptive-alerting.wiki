@@ -22,7 +22,7 @@ This page describes the Adaptive Alerting (AA) architecture. We'll start at the 
 
 Adaptive Alerting is one stage of a larger alert processing pipeline. The main goal for AA is to help drive down the Mean Time To Detect (MTTD). It does this by listening to streaming metric data, identifying candidate anomalies, validating them to avoid false positives and finally passing them along to downstream enrichment and response systems.
 
-Here's one example of the sort of pipeline we have in mind.
+Here's one example of the sort of pipeline we have in mind. (Right-click the image and open it in a new tab to see a larger version.)
 
 [[images/aa-in-context.png]]
 
