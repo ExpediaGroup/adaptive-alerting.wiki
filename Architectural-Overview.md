@@ -24,16 +24,9 @@ Adaptive Alerting is one stage of a larger alert processing pipeline. The main g
 
 Here's one example of the sort of pipeline we have in mind.
 
-[[images/alert-pipeline.png]]
+[[images/aa-in-context.png]]
 
-The specific example above is Expedia-specific, but the concepts involved are more general. Here's the flow:
-
-- Various metric sources (applications, infrastructure and the like) generate streaming metric data that we want to monitor.
-- AA listens to those metric streams and finds anomalies. As part of the anomaly validation process, AA uncovers preliminary diagnostic information and attaches it to the alerts.
-- On the upper path we have human response. In general we want alerts to describe how to respond, based on the attached diagnostic information. Alert enrichment sources this information from a manual playbook store (i.e., playbooks meant for human consumption), adds it to the alert and pushes the alert downstream.
-  - Alert management is handles alert dispatch to end users (development and operations teams--"IOTA", "NOC" and "dev" in the diagram) based on end user alert subscriptions.
-  - End users receive the alerts and respond accordingly, based on the diagnostic and playbook information.
-- On the lower path we have automated response, or "auto-remediation". Here the auto-remediation system ("ARMOR" in the diagram) matches the alert to one or more automated playbooks that fix the issue.
+The specific example above is Expedia-specific, but the concepts involved are more general.
 
 This isn't the only possible pipeline. For example you may not have an automated response system. This just gives you an idea as to where AA fits into the big picture.
 
