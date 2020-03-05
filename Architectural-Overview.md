@@ -24,7 +24,7 @@ Adaptive Alerting is one stage of a larger alert processing pipeline. The main g
 
 Here's one example of the sort of pipeline we have in mind. (Right-click the image and open it in a new tab to see a larger version.)
 
-[[images/aa-in-context.png]]
+[[[images/aa-in-context.png]]](https://raw.githubusercontent.com/wiki/ExpediaDotCom/adaptive-alerting/images/aa-in-context.png)
 
 The specific example above is Expedia-specific, but the concepts involved are more general.
 
